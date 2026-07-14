@@ -1,0 +1,7 @@
+apiVersion: velero.io/v1
+kind: Restore
+metadata:
+  name: testvm-restore
+  namespace: openshift-adp
+spec:
+  backupName: testvm-backup
