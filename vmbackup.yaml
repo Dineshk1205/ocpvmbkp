@@ -1,0 +1,10 @@
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  name: testvm-backup
+  namespace: openshift-adp
+spec:
+  includedNamespaces:
+    - vmtest
+  storageLocation: dpa-rustfs-1
+  snapshotMoveData: false
