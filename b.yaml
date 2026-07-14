@@ -1,0 +1,30 @@
+apiVersion: oadp.openshift.io/v1alpha1
+kind: DataProtectionApplication
+metadata:
+  name: dpa-rustfs
+  namespace: openshift-adp
+spec:
+  configuration:
+    velero:
+      defaultPlugins:
+        - openshift
+        - aws
+        - kubevirt
+    nodeAgent:
+      enable: true
+      uploaderType: kopia
+  backupLocations:
+    - velero:
+        provider: aws
+        default: true
+        credential:
+          name: rustfs-backup-credentials   # Secret Name 
+          key: cloud
+        objectStorage:
+          bucket: ocp    # bucket name 
+          prefix: velero
+        config:
+          region: us-east-1
+          s3Url: http://172.16.16.177:9000   # s3 URL
+          s3ForcePathStyle: "true"
+          insecureSkipTLSVerify: "true"
